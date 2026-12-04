@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mochi & Scoop | Tiệm Kem Thủ Công Tươi Mát</title>
+    
+    <!-- Google Fonts: Quicksand & Baloo 2 (Hỗ trợ tiếng Việt cực đẹp & tròn trịa) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Cấu hình Tailwind mở rộng bảng màu & font -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Quicksand', 'sans-serif'],
+                        display: ['"Baloo 2"', 'cursive'],
+                    },
+                    colors: {
+                        cream: '#FFFDF7',
+                        vanilla: '#FFF6E0',
+                        strawberry: {
+                            light: '#FFE4EC',
+                            DEFAULT: '#FF6B9D',
+                            dark: '#E64980'
+                        },
+                        mint: {
+                            light: '#E0FBF4',
+                            DEFAULT: '#38D9A9',
+                            dark: '#12B886'
+                        },
+                        lemon: {
+                            light: '#FFF9DB',
+                            DEFAULT: '#FFD43B',
+                            dark: '#FAB005'
+                        },
+                        peach: {
+                            light: '#FFF0E6',
+                            DEFAULT: '#FF922B',
+                            dark: '#F76707'
+                        },
+                        berry: {
+                            light: '#F3E8FF',
+                            DEFAULT: '#9775FA',
+                            dark: '#7950F2'
+                        },
+                        cocoa: '#4A2C2A'
+                    },
+                    animation: {
+                        'float': 'float 4s ease-in-out infinite',
+                        'float-delayed': 'float 4s ease-in-out 2s infinite',
+                        'wiggle': 'wiggle 2.5s ease-in-out infinite',
+                        'pop': 'pop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-14px) rotate(2deg)' },
+                        },
+                        wiggle: {
+                            '0%, 100%': { transform: 'rotate(-3deg)' },
+                            '50%': { transform: 'rotate(3deg)' },
+                        },
+                        pop: {
+                            '0%': { transform: 'scale(0.8)', opacity: '0.5' },
+                            '70%': { transform: 'scale(1.08)' },
+                            '100%': { transform: 'scale(1)', opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Tùy chỉnh thanh cuộn ngọt ngào */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFF6E0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FF6B9D;
+            border-radius: 9999px;
+            border: 2px solid #FFF6E0;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #E64980;
+        }
+
+        /* Họa tiết chấm bi nền nhẹ nhàng */
+        .bg-sprinkles {
+            background-color: #FFFDF7;
+            background-image: 
+                radial-gradient(#FF6B9D 1.5px, transparent 1.5px),
+                radial-gradient(#38D9A9 1.5px, #FFFDF7 1.5px);
+            background-size: 44px 44px;
+            background-position: 0 0, 22px 22px;
+        }
+
+        /* Hiệu ứng bóng nổi mềm kiểu kẹo ngọt */
+        .candy-shadow {
+            box-shadow: 0 10px 25px -5px rgba(255, 107, 157, 0.18), 0 8px 10px -6px rgba(255, 146, 43, 0.1);
+        }
+        .candy-btn {
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .candy-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+        }
+        .candy-btn:active {
+            transform: translateY(1px) scale(0.98);
+        }
+    </style>
+</head>
+<body class="bg-cream text-cocoa font-sans antialiased selection:bg-strawberry selection:text-white overflow-x-hidden">
+
+    <!-- ========================================== -->
+    <!-- 1. THANH ĐIỀU HƯỚNG (NAVBAR)               -->
+    <!-- ========================================== -->
+    <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b-2 border-strawberry-light transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo Thương Hiệu -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-strawberry to-peach flex items-center justify-center text-white shadow-md group-hover:rotate-12 transition-transform">
+                        <i class="fa-solid fa-ice-cream text-2xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight bg-gradient-to-r from-strawberry-dark via-peach to-mint-dark bg-clip-text text-transparent">
+                            Mochi & Scoop
+                        </span>
+                        <span class="hidden sm:block text-xs font-bold text-cocoa/60 -mt-1 tracking-wider uppercase">
+                            Gelato & Kem Thủ Công
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Menu Điều Hướng Desktop -->
+                <nav class="hidden md:flex items-center gap-8 font-bold text-base">
+                    <a href="#menu" class="text-cocoa hover:text-strawberry transition-colors py-2">Vị Kem Đặc Trưng</a>
+                    <a href="#builder" class="text-cocoa hover:text-mint-dark transition-colors py-2 flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-mint animate-ping"></span>
+                        Tự Mix Ly Kem
+                    </a>
+                    <a href="#combos" class="text-cocoa hover:text-peach-dark transition-colors py-2">Combo Mùa Hè</a>
+                    <a href="#store" class="text-cocoa hover:text-berry-dark transition-colors py-2">Cửa Hàng</a>
+                </nav>
+
+                <!-- Nút Giỏ Hàng & Menu Mobile -->
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleCart(true)" class="candy-btn relative flex items-center gap-2.5 bg-strawberry hover:bg-strawberry-dark text-white font-bold px-4 sm:px-5 py-2.5 rounded-full shadow-lg shadow-strawberry/30">
+                        <i class="fa-solid fa-basket-shopping text-lg"></i>
+                        <span class="hidden sm:inline">Giỏ Kem</span>
+                        <span id="cart-badge" class="bg-lemon text-cocoa text-xs font-extrabold w-6 h-6 rounded-full flex items-center justify-center shadow-sm">
+                            0
+                        </span>
+                    </button>
+
+                    <!-- Nút Hamburger cho Mobile -->
+                    <button onclick="toggleMobileMenu()" class="md:hidden w-11 h-11 rounded-2xl bg-vanilla text-cocoa flex items-center justify-center text-xl hover:bg-lemon-light">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Dropdown Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b-2 border-strawberry-light px-4 pt-2 pb-5 space-y-2 shadow-xl">
+            <a href="#menu" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-2xl font-bold hover:bg-strawberry-light text-cocoa">🍦 Vị Kem Đặc Trưng</a>
+            <a href="#builder" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-2xl font-bold hover:bg-mint-light text-cocoa">🎨 Tự Mix Ly Kem</a>
+            <a href="#combos" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-2xl font-bold hover:bg-lemon-light text-cocoa">☀️ Combo Mùa Hè</a>
+            <a href="#store" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-2xl font-bold hover:bg-peach-light text-cocoa">📍 Cửa Hàng & Ưu Đãi</a>
+        </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- 2. HERO SECTION SÔI ĐỘNG & MINH HỌA SVG    -->
+    <!-- ========================================== -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-vanilla via-strawberry-light/40 to-cream pt-8 pb-16 lg:pt-14 lg:pb-24">
+        <!-- Các hình khối trang trí nền -->
+        <div class="absolute top-12 left-6 w-24 h-24 rounded-full bg-lemon/40 blur-xl pointer-events-none"></div>
+        <div class="absolute bottom-10 right-10 w-40 h-40 rounded-full bg-mint/30 blur-2xl pointer-events-none"></div>
+        <div class="absolute top-1/3 right-1/4 w-16 h-16 rounded-full bg-peach/30 blur-lg pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                
+                <!-- Nội dung bên trái -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border-2 border-lemon shadow-sm text-sm font-bold text-cocoa animate-wiggle">
+                        <span class="text-lg">🍓</span>
+                        <span>100% Trái cây tươi & Sữa thanh trùng mỗi ngày</span>
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl leading-tight text-cocoa">
+                        Đánh Thức Vị Giác Với <br class="hidden sm:inline">
+                        <span class="text-strawberry">Sắc Màu Ngọt Ngào</span> <br class="hidden sm:inline">
+                        Mát Lạnh Tức Thì!
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-cocoa/80 font-medium max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Từng muỗng kem thủ công mịn mượt tan chảy trên đầu lưỡi, kết hợp cùng ốc quế nướng giòn rụm và hàng chục loại topping vui nhộn. Hôm nay bạn muốn thưởng thức vị gì?
+                    </p>
+
+                    <!-- Nút Kêu Gọi Hành Động (CTA) -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#builder" class="candy-btn w-full sm:w-auto px-8 py-4 rounded-full bg-gradient-to-r from-strawberry to-peach text-white font-display font-bold text-lg shadow-xl shadow-strawberry/30 flex items-center justify-center gap-2.5">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            <span>Tự Mix Ly Kem Ngay</span>
+                        </a>
+                        <a href="#menu" class="candy-btn w-full sm:w-auto px-8 py-4 rounded-full bg-white hover:bg-mint-light text-cocoa border-2 border-mint font-display font-bold text-lg shadow-md flex items-center justify-center gap-2.5">
+                            <i class="fa-solid fa-Ice-cream text-mint-dark"></i>
+                            <span>Khám Phá Menu</span>
+                        </a>
+                    </div>
+
+                    <!-- Chỉ số vui tươi -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 max-w-lg mx-auto lg:mx-0">
+                        <div class="bg-white/80 backdrop-blur p-3 rounded-2xl border border-strawberry-light text-center">
+                            <div class="font-display font-extrabold text-2xl text-strawberry">24+</div>
+                            <div class="text-xs font-bold text-cocoa/70">Vị Kem Độc Đáo</div>
+                        </div>
+                        <div class="bg-white/80 backdrop-blur p-3 rounded-2xl border border-mint-light text-center">
+                            <div class="font-display font-extrabold text-2xl text-mint-dark">15+</div>
+                            <div class="text-xs font-bold text-cocoa/70">Topping Tươi Ngon</div>
+                        </div>
+                        <div class="bg-white/80 backdrop-blur p-3 rounded-2xl border border-lemon text-center">
+                            <div class="font-display font-extrabold text-2xl text-peach-dark">4.9★</div>
+                            <div class="text-xs font-bold text-cocoa/70">Khách Yêu Thích</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Minh họa Cây Kem Ốc Quế Nhiều Tầng Bằng SVG Nghệ Thuật -->
+                <div class="lg:col-span-5 flex justify-center relative">
+                    <!-- Vòng hào quang pastel phía sau -->
+                    <div class="w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-gradient-to-tr from-mint-light via-lemon-light to-strawberry-light flex items-center justify-center relative shadow-inner">
+                        
+                        <!-- Huy hiệu nổi xung quanh -->
+                        <div class="absolute -top-3 right-4 bg-white px-4 py-2 rounded-2xl shadow-lg border-2 border-peach flex items-center gap-2 animate-float">
+                            <span class="text-xl">🥭</span>
+                            <span class="font-bold text-xs text-cocoa">Xoài Cát Mịn</span>
+                        </div>
+                        <div class="absolute bottom-12 -left-4 bg-white px-4 py-2 rounded-2xl shadow-lg border-2 border-mint flex items-center gap-2 animate-float-delayed">
+                            <span class="text-xl">🌿</span>
+                            <span class="font-bold text-xs text-cocoa">Bạc Hà Choco</span>
+                        </div>
+                        <div class="absolute top-1/2 -right-5 bg-white px-3.5 py-2 rounded-2xl shadow-lg border-2 border-strawberry flex items-center gap-2 animate-float">
+                            <span class="text-xl">🍓</span>
+                            <span class="font-bold text-xs text-cocoa">Dâu Đà Lạt</span>
+                        </div>
+
+                        <!-- SVG Cây Kem 3 Tầng Khổng Lồ -->
+                        <svg class="w-64 h-80 sm:w-80 sm:h-96 drop-shadow-2xl animate-float" viewBox="0 0 300 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Đĩa bóng dưới đáy -->
+                            <ellipse cx="150" cy="362" rx="65" ry="10" fill="#4A2C2A" fill-opacity="0.1"/>
+                            
+                            <!-- Bánh Ốc Quế Giòn -->
+                            <path d="M98 205 L150 355 L202 205 Z" fill="#F4A261"/>
+                            <path d="M98 205 L150 355 L150 205 Z" fill="#E76F51" fill-opacity="0.25"/>
+                            <!-- Vân caro bánh ốc quế -->
+                            <g stroke="#C86D2D" stroke-width="2.5" stroke-linecap="round" opacity="0.55">
+                                <line x1="112" y1="225" x2="178" y2="275"/>
+                                <line x1="122" y1="255" x2="168" y2="298"/>
+                                <line x1="133" y1="290" x2="158" y2="320"/>
+                                <line x1="188" y1="225" x2="122" y2="275"/>
+                                <line x1="178" y1="255" x2="132" y2="298"/>
+                                <line x1="167" y1="290" x2="142" y2="320"/>
+                            </g>
+                            <!-- Viền miệng ốc quế -->
+                            <rect x="92" y="198" width="116" height="14" rx="7" fill="#E9964A"/>
+
+                            <!-- Viên Kem Tầng 1 (Dưới cùng - Xanh Bạc Hà) -->
+                            <circle cx="150" cy="172" r="54" fill="#38D9A9"/>
+                            <circle cx="110" cy="195" r="14" fill="#38D9A9"/>
+                            <circle cx="135" cy="200" r="15" fill="#38D9A9"/>
+                            <circle cx="165" cy="200" r="15" fill="#38D9A9"/>
+                            <circle cx="190" cy="195" r="14" fill="#38D9A9"/>
+                            <!-- Hạt sô-cô-la chip trong kem bạc hà -->
+                            <rect x="122" y="165" width="7" height="5" rx="2" transform="rotate(20 122 165)" fill="#4A2C2A"/>
+                            <rect x="172" y="175" width="8" height="5" rx="2" transform="rotate(-15 172 175)" fill="#4A2C2A"/>
+                            <rect x="148" y="185" width="7" height="5" rx="2" transform="rotate(40 148 185)" fill="#4A2C2A"/>
+
+                            <!-- Viên Kem Tầng 2 (Giữa - Vàng Xoài Chanh) -->
+                            <circle cx="150" cy="118" r="48" fill="#FFD43B"/>
+                            <circle cx="114" cy="142" r="13" fill="#FFD43B"/>
+                            <circle cx="138" cy="147" r="14" fill="#FFD43B"/>
+                            <circle cx="164" cy="147" r="14" fill="#FFD43B"/>
+                            <circle cx="186" cy="142" r="13" fill="#FFD43B"/>
+                            <!-- Ánh sáng bóng mượt -->
+                            <path d="M118 98 Q128 84 144 84" stroke="white" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+
+                            <!-- Viên Kem Tầng 3 (Trên cùng - Hồng Dâu Tây) -->
+                            <circle cx="150" cy="68" r="42" fill="#FF6B9D"/>
+                            <circle cx="118" cy="90" r="11" fill="#FF6B9D"/>
+                            <circle cx="139" cy="94" r="12" fill="#FF6B9D"/>
+                            <circle cx="161" cy="94" r="12" fill="#FF6B9D"/>
+                            <circle cx="182" cy="90" r="11" fill="#FF6B9D"/>
+
+                            <!-- Sốt Sô-cô-la Trắng / Kem Tươi Chảy Phủ Đỉnh -->
+                            <path d="M116 52 C125 32, 175 32, 184 52 C188 62, 180 74, 174 66 C168 58, 165 78, 158 78 C151 78, 150 60, 143 60 C136 60, 134 74, 127 72 C120 70, 112 62, 116 52 Z" fill="#FFFDF7"/>
+
+                            <!-- Cốm Màu Rắc Trên Đỉnh -->
+                            <rect x="132" y="44" width="8" height="3.5" rx="1.7" transform="rotate(-25 132 44)" fill="#38D9A9"/>
+                            <rect x="155" y="42" width="8" height="3.5" rx="1.7" transform="rotate(30 155 42)" fill="#FFD43B"/>
+                            <rect x="166" y="52" width="8" height="3.5" rx="1.7" transform="rotate(-10 166 52)" fill="#9775FA"/>
+                            <rect x="142" y="53" width="8" height="3.5" rx="1.7" transform="rotate(45 142 53)" fill="#FF922B"/>
+
+                            <!-- Quả Cherry Đỏ Mọng Trên Đỉnh -->
+                            <path d="M150 28 Q162 10 175 14" stroke="#2B8A3E" stroke-width="3" stroke-linecap="round" fill="none"/>
+                            <circle cx="150" cy="30" r="11" fill="#FA5252"/>
+                            <circle cx="146" cy="26" r="3" fill="white" opacity="0.8"/>
+
+                            <!-- Khuôn mặt kawaii dễ thương trên viên kem giữa -->
+                            <circle cx="137" cy="118" r="3.5" fill="#4A2C2A"/>
+                            <circle cx="163" cy="118" r="3.5" fill="#4A2C2A"/>
+                            <path d="M145 123 Q150 129 155 123" stroke="#4A2C2A" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                            <ellipse cx="129" cy="123" rx="4.5" ry="2.5" fill="#FF6B9D" opacity="0.6"/>
+                            <ellipse cx="171" cy="123" rx="4.5" ry="2.5" fill="#FF6B9D" opacity="0.6"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 3. MENU VỊ KEM ĐẶC TRƯNG (CÓ BỘ LỌC)       -->
+    <!-- ========================================== -->
+    <section id="menu" class="py-16 sm:py-24 bg-sprinkles relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Tiêu đề Section -->
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-strawberry-light text-strawberry-dark font-bold text-sm mb-3">
+                    ✨ BỘ SƯU TẬP HƯƠNG VỊ ✨
+                </span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-cocoa mb-4">
+                    Menu Vị Kem Đặc Trưng
+                </h2>
+                <p class="text-cocoa/75 font-medium">
+                    Mỗi hộp/ly tiêu chuẩn gồm 2 viên kem đầy đặn, được làm mới mỗi sáng từ nguyên liệu tự nhiên tuyển chọn.
+                </p>
+            </div>
+
+            <!-- Thanh Bộ Lọc Nhóm Vị -->
+            <div id="filter-buttons" class="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-12">
+                <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-full font-bold text-sm sm:text-base transition-all bg-strawberry text-white shadow-md shadow-strawberry/30">
+                    🌈 Tất Cả (8)
+                </button>
+                <button data-filter="tropical" class="filter-btn px-5 py-2.5 rounded-full font-bold text-sm sm:text-base transition-all bg-white hover:bg-peach-light text-cocoa border-2 border-peach-light">
+                    🍍 Trái Cây Nhiệt Đới
+                </button>
+                <button data-filter="choco" class="filter-btn px-5 py-2.5 rounded-full font-bold text-sm sm:text-base transition-all bg-white hover:bg-amber-100 text-cocoa border-2 border-amber-200">
+                    🍫 Sô-cô-la & Hạt
+                </button>
+                <button data-filter="classic" class="filter-btn px-5 py-2.5 rounded-full font-bold text-sm sm:text-base transition-all bg-white hover:bg-lemon-light text-cocoa border-2 border-lemon-light">
+                    🥛 Kem Sữa Truyền Thống
+                </button>
+                <button data-filter="sorbet" class="filter-btn px-5 py-2.5 rounded-full font-bold text-sm sm:text-base transition-all bg-white hover:bg-mint-light text-cocoa border-2 border-mint-light">
+                    ❄️ Sorbet Thanh Mát
+                </button>
+            </div>
+
+            <!-- Lưới Thẻ Sản Phẩm Kem -->
+            <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+                <!-- Được render động bởi JavaScript để đảm bảo dữ liệu đồng nhất với giỏ hàng -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 4. TỰ MIX LY KEM CỦA BẠN (INTERACTIVE)     -->
+    <!-- ========================================== -->
+    <section id="builder" class="py-16 sm:py-24 bg-gradient-to-br from-mint-light/70 via-vanilla to-strawberry-light/60 border-y-4 border-dashed border-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-mint text-white font-bold text-sm mb-3 shadow-sm">
+                    🎨 XƯỞNG SÁNG TẠO NGỌT NGÀO
+                </span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-cocoa mb-3">
+                    Tự Mix Ly Kem Của Bạn
+                </h2>
+                <p class="text-cocoa/80 font-medium">
+                    Chọn loại bánh/ly, xếp tối đa 3 tầng vị kem yêu thích và rắc thêm topping để xem ly kem biến hình ngay lập tức!
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Cột Trái: Màn Hình Xem Trước Trực Quan (Live Preview) -->
+                <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 candy-shadow border-4 border-white sticky top-24">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="px-3.5 py-1 rounded-full bg-lemon-light text-cocoa font-bold text-xs uppercase tracking-wider">
+                            Xem Trước Trực Tiếp
+                        </span>
+                        <button onclick="resetBuilder()" class="text-xs font-bold text-strawberry hover:underline flex items-center gap-1">
+                            <i class="fa-solid fa-rotate-left"></i> Làm mới
+                        </button>
+                    </div>
+
+                    <!-- Khung Canvas SVG Hiển Thị Ly Kem Động -->
+                    <div class="w-full h-80 sm:h-96 rounded-2xl bg-gradient-to-b from-sky-50 via-vanilla to-peach-light/40 flex items-center justify-center relative overflow-hidden border-2 border-vanilla">
+                        <!-- Ngôi sao trang trí lấp lánh -->
+                        <i class="fa-solid fa-sparkles text-lemon text-2xl absolute top-6 left-6 animate-pulse"></i>
+                        <i class="fa-solid fa-heart text-strawberry/50 text-xl absolute top-10 right-8 animate-bounce"></i>
+
+                        <svg id="custom-icecream-svg" class="w-64 h-80 transition-all duration-300" viewBox="0 0 300 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Đổ bóng -->
+                            <ellipse cx="150" cy="342" rx="70" ry="10" fill="#4A2C2A" fill-opacity="0.1"/>
+                            
+                            <!-- Nhóm Đế Bánh / Ly (Render động bằng JS) -->
+                            <g id="svg-base-layer"></g>
+
+                            <!-- Nhóm Các Viên Kem (Render động từ dưới lên trên) -->
+                            <g id="svg-scoops-layer"></g>
+
+                            <!-- Nhóm Topping Phủ Lên Trên -->
+                            <g id="svg-toppings-layer"></g>
+                        </svg>
+                    </div>
+
+                    <!-- Tóm tắt cấu hình & Giá tiền -->
+                    <div class="mt-6 space-y-4">
+                        <div class="bg-vanilla/70 rounded-2xl p-4 space-y-2 text-sm">
+                            <div class="flex justify-between">
+                                <span class="font-bold text-cocoa/70">Loại đế:</span>
+                                <span id="summary-base" class="font-extrabold text-cocoa">Ốc Quế Giòn Rụm</span>
+                            </div>
+                            <div class="flex justify-between items-start gap-2">
+                                <span class="font-bold text-cocoa/70 shrink-0">Các viên kem:</span>
+                                <span id="summary-scoops" class="font-extrabold text-strawberry-dark text-right">Dâu Tây Đà Lạt, Xoài Cát</span>
+                            </div>
+                            <div class="flex justify-between items-start gap-2">
+                                <span class="font-bold text-cocoa/70 shrink-0">Topping:</span>
+                                <span id="summary-toppings" class="font-extrabold text-mint-dark text-right">Cốm Cầu Vồng</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-2">
+                            <div>
+                                <span class="text-xs font-bold text-cocoa/60 block">Tổng giá ly kem</span>
+                                <span id="builder-total-price" class="font-display font-extrabold text-3xl text-strawberry-dark">55.000₫</span>
+                            </div>
+                            <button onclick="addCustomCupToCart()" class="candy-btn px-6 py-4 rounded-2xl bg-gradient-to-r from-mint-dark to-mint text-white font-display font-bold text-base sm:text-lg shadow-lg shadow-mint/30 flex items-center gap-2">
+                                <i class="fa-solid fa-cart-plus"></i>
+                                <span>Thêm Vào Giỏ</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột Phải: Bảng Điều Khiển 3 Bước -->
+                <div class="lg:col-span-7 space-y-6">
+                    
+                    <!-- BƯỚC 1: CHỌN LOẠI ĐẾ -->
+                    <div class="bg-white rounded-3xl p-6 sm:p-7 candy-shadow">
+                        <div class="flex items-center gap-3 mb-5">
+                            <span class="w-9 h-9 rounded-xl bg-peach text-white font-display font-extrabold flex items-center justify-center text-lg">1</span>
+                            <h3 class="font-display font-extrabold text-xl sm:text-2xl text-cocoa">Chọn Loại Đế Đựng Kem</h3>
+                        </div>
+                        <div id="base-options" class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                            <!-- Render bằng JS -->
+                        </div>
+                    </div>
+
+                    <!-- BƯỚC 2: CHỌN TỐI ĐA 3 VIÊN KEM -->
+                    <div class="bg-white rounded-3xl p-6 sm:p-7 candy-shadow">
+                        <div class="flex flex-wrap justify-between items-center gap-2 mb-5">
+                            <div class="flex items-center gap-3">
+                                <span class="w-9 h-9 rounded-xl bg-strawberry text-white font-display font-extrabold flex items-center justify-center text-lg">2</span>
+                                <h3 class="font-display font-extrabold text-xl sm:text-2xl text-cocoa">Chọn Vị Kem (Tối đa 3 viên)</h3>
+                            </div>
+                            <span id="scoop-counter" class="px-3.5 py-1 rounded-full bg-strawberry-light text-strawberry-dark font-bold text-xs">
+                                Đã chọn: 2/3 viên
+                            </span>
+                        </div>
+                        
+                        <p class="text-xs font-bold text-cocoa/60 mb-4">
+                            💡 Mẹo: Nhấn vào vị kem để xếp thêm tầng (có thể chọn trùng vị). Nhấn vào viên kem đang chọn bên dưới để bỏ bớt.
+                        </p>
+
+                        <!-- Thanh hiển thị các viên đã chọn theo thứ tự tầng -->
+                        <div id="selected-scoops-pills" class="flex flex-wrap items-center gap-2 min-h-[44px] p-3 rounded-2xl bg-cream border-2 border-dashed border-strawberry/40 mb-5">
+                            <!-- Render bằng JS -->
+                        </div>
+
+                        <!-- Danh sách 8 màu/vị kem để nhấn chọn -->
+                        <div id="scoop-flavor-options" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            <!-- Render bằng JS -->
+                        </div>
+                    </div>
+
+                    <!-- BƯỚC 3: CHỌN TOPPING VUI NHỘN -->
+                    <div class="bg-white rounded-3xl p-6 sm:p-7 candy-shadow">
+                        <div class="flex items-center gap-3 mb-5">
+                            <span class="w-9 h-9 rounded-xl bg-mint-dark text-white font-display font-extrabold flex items-center justify-center text-lg">3</span>
+                            <h3 class="font-display font-extrabold text-xl sm:text-2xl text-cocoa">Rắc Thêm Topping (+5.000₫/món)</h3>
+                        </div>
+                        <div id="topping-options" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                            <!-- Render bằng JS -->
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 5. COMBO MÙA HÈ RỰC RỠ                     -->
+    <!-- ========================================== -->
+    <section id="combos" class="py-16 sm:py-24 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-lemon-light text-peach-dark font-bold text-sm mb-3">
+                    ☀️ TIẾT KIỆM ĐẾN 25%
+                </span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-cocoa mb-3">
+                    Combo Mùa Hè Rực Rỡ
+                </h2>
+                <p class="text-cocoa/75 font-medium">
+                    Chia sẻ niềm vui mát lạnh cùng bạn bè và gia đình với các set kem ưu đãi đặc biệt!
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Combo 1 -->
+                <div class="bg-gradient-to-b from-strawberry-light/80 to-white rounded-3xl p-7 border-2 border-strawberry-light candy-shadow flex flex-col justify-between relative overflow-hidden group">
+                    <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-strawberry/15 group-hover:scale-125 transition-transform"></div>
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-4xl">💑</span>
+                            <span class="px-3 py-1 rounded-full bg-strawberry text-white font-extrabold text-xs">Bán Chạy Nhất</span>
+                        </div>
+                        <h3 class="font-display font-extrabold text-2xl text-cocoa mb-2">Combo Đôi Bạn Thân</h3>
+                        <p class="text-sm text-cocoa/75 font-medium mb-5">
+                            2 Ly kem 2 viên tự chọn + 2 Bánh quế giòn + 2 Phần topping tự chọn bất kỳ.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-strawberry-light flex items-center justify-between">
+                        <div>
+                            <span class="text-xs line-through text-cocoa/45 font-bold">115.000₫</span>
+                            <div class="font-display font-extrabold text-2xl text-strawberry-dark">89.000₫</div>
+                        </div>
+                        <button onclick="addComboToCart('combo-duo', 'Combo Đôi Bạn Thân', 89000, '💑')" class="candy-btn px-5 py-2.5 rounded-full bg-strawberry text-white font-bold text-sm shadow-md">
+                            + Chọn Combo
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Combo 2 -->
+                <div class="bg-gradient-to-b from-mint-light/80 to-white rounded-3xl p-7 border-2 border-mint-light candy-shadow flex flex-col justify-between relative overflow-hidden group">
+                    <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-mint/15 group-hover:scale-125 transition-transform"></div>
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-4xl">🎉</span>
+                            <span class="px-3 py-1 rounded-full bg-mint-dark text-white font-extrabold text-xs">Tiết Kiệm 45K</span>
+                        </div>
+                        <h3 class="font-display font-extrabold text-2xl text-cocoa mb-2">Party Box 6 Vị Nhiệt Đới</h3>
+                        <p class="text-sm text-cocoa/75 font-medium mb-5">
+                            Hộp giữ lạnh 6 viên kem lớn (Xoài, Dâu, Bạc hà, Sô-cô-la, Vani, Việt quất) kèm 4 ốc quế.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-mint-light flex items-center justify-between">
+                        <div>
+                            <span class="text-xs line-through text-cocoa/45 font-bold">210.000₫</span>
+                            <div class="font-display font-extrabold text-2xl text-mint-dark">165.000₫</div>
+                        </div>
+                        <button onclick="addComboToCart('combo-party', 'Party Box 6 Vị Nhiệt Đới', 165000, '🎉')" class="candy-btn px-5 py-2.5 rounded-full bg-mint-dark text-white font-bold text-sm shadow-md">
+                            + Chọn Combo
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Combo 3 -->
+                <div class="bg-gradient-to-b from-lemon-light/90 to-white rounded-3xl p-7 border-2 border-lemon candy-shadow flex flex-col justify-between relative overflow-hidden group">
+                    <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-peach/15 group-hover:scale-125 transition-transform"></div>
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-4xl">🧇</span>
+                            <span class="px-3 py-1 rounded-full bg-peach text-white font-extrabold text-xs">Mới Ra Mắt</span>
+                        </div>
+                        <h3 class="font-display font-extrabold text-2xl text-cocoa mb-2">Waffle Kem Nóng Lạnh</h3>
+                        <p class="text-sm text-cocoa/75 font-medium mb-5">
+                            Bánh Waffle Bỉ nướng nóng giòn phủ 2 viên kem Vani & Dâu Tây, sốt sô-cô-la và dâu tươi.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-lemon-light flex items-center justify-between">
+                        <div>
+                            <span class="text-xs line-through text-cocoa/45 font-bold">95.000₫</span>
+                            <div class="font-display font-extrabold text-2xl text-peach-dark">75.000₫</div>
+                        </div>
+                        <button onclick="addComboToCart('combo-waffle', 'Waffle Kem Nóng Lạnh', 75000, '🧇')" class="candy-btn px-5 py-2.5 rounded-full bg-peach text-white font-bold text-sm shadow-md">
+                            + Chọn Combo
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 6. THÔNG TIN CỬA HÀNG & FORM THÀNH VIÊN    -->
+    <!-- ========================================== -->
+    <section id="store" class="py-16 sm:py-20 bg-vanilla border-t-2 border-lemon-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-[2.5rem] p-8 sm:p-12 candy-shadow border-4 border-strawberry-light grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                
+                <!-- Thông tin tiệm kem -->
+                <div class="lg:col-span-6 space-y-6">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-peach-light text-peach-dark font-bold text-sm">
+                        🏠 GHÉ THĂM TIỆM KEM
+                    </span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-cocoa">
+                        Góc Nhỏ Ngọt Ngào Giữa Lòng Phố
+                    </h2>
+                    <p class="text-cocoa/75 font-medium leading-relaxed">
+                        Không gian tràn ngập sắc màu pastel, điều hòa mát rượi cùng hương bánh ốc quế nướng thơm lừng mỗi ngày.
+                    </p>
+
+                    <div class="space-y-4 pt-2">
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-2xl bg-strawberry-light text-strawberry-dark flex items-center justify-center shrink-0 text-lg">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-cocoa">Địa Chỉ Cửa Hàng</h4>
+                                <p class="text-sm text-cocoa/70">Số 88 Phố Kem Ngọt, Quận Hoàn Kiếm, Hà Nội & Quận 1, TP.HCM</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-2xl bg-mint-light text-mint-dark flex items-center justify-center shrink-0 text-lg">
+                                <i class="fa-solid fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-cocoa">Giờ Mở Cửa</h4>
+                                <p class="text-sm text-cocoa/70">Thứ 2 – Chủ Nhật: 09:00 Sáng – 22:30 Tối (Mở cửa xuyên lễ)</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-2xl bg-lemon-light text-peach-dark flex items-center justify-center shrink-0 text-lg">
+                                <i class="fa-solid fa-phone-volume"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-cocoa">Hotline Đặt Kem Giao Nhanh</h4>
+                                <p class="text-sm text-cocoa/70">1900 6868 (Giao hàng giữ lạnh trong 30 phút)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Đăng Ký Thành Viên Nhận Voucher -->
+                <div class="lg:col-span-6 bg-gradient-to-br from-strawberry-light via-peach-light to-lemon-light rounded-3xl p-7 sm:p-9 border-2 border-white">
+                    <div class="text-center sm:text-left mb-6">
+                        <div class="text-3xl mb-2">🎁</div>
+                        <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-cocoa mb-2">
+                            Gia Nhập Hội "Mê Kem"
+                        </h3>
+                        <p class="text-sm font-semibold text-cocoa/80">
+                            Đăng ký nhận ngay <span class="text-strawberry-dark font-extrabold">Voucher Giảm 30%</span> cho đơn hàng đầu tiên và tặng 1 cây kem miễn phí vào tháng sinh nhật!
+                        </p>
+                    </div>
+
+                    <form id="member-form" onsubmit="handleMemberSubmit(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-cocoa uppercase mb-1.5">Tên của bạn</label>
+                            <input type="text" id="member-name" required placeholder="Ví dụ: Minh Anh" class="w-full px-4 py-3.5 rounded-2xl bg-white border-2 border-transparent focus:border-strawberry outline-none font-semibold text-cocoa shadow-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-cocoa uppercase mb-1.5">Email hoặc Số điện thoại</label>
+                            <input type="text" id="member-contact" required placeholder="Ví dụ: minhanh@email.com hoặc 0909..." class="w-full px-4 py-3.5 rounded-2xl bg-white border-2 border-transparent focus:border-strawberry outline-none font-semibold text-cocoa shadow-sm">
+                        </div>
+                        <button type="submit" class="candy-btn w-full py-4 rounded-2xl bg-cocoa hover:bg-strawberry-dark text-white font-display font-bold text-lg shadow-lg flex items-center justify-center gap-2">
+                            <span>Nhận Mã Ưu Đãi Ngay</span>
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- FOOTER                                     -->
+    <!-- ========================================== -->
+    <footer class="bg-cocoa text-cream py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-strawberry flex items-center justify-center text-white">
+                    <i class="fa-solid fa-ice-cream text-xl"></i>
+                </div>
+                <span class="font-display font-extrabold text-2xl text-white">Mochi & Scoop</span>
+            </div>
+            <p class="text-sm text-cream/70 text-center">
+                © 2025 Mochi & Scoop Ice Cream. Làm bằng cả trái tim ngọt ngào 🍦💖
+            </p>
+            <div class="flex gap-4">
+                <a href="#" class="w-10 h-10 rounded-full bg-white/10 hover:bg-strawberry flex items-center justify-center transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" class="w-10 h-10 rounded-full bg-white/10 hover:bg-peach flex items-center justify-center transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="w-10 h-10 rounded-full bg-white/10 hover:bg-mint flex items-center justify-center transition-colors"><i class="fa-brands fa-tiktok"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- NGĂN KÉO GIỎ HÀNG (SLIDE-OVER CART DRAWER) -->
+    <!-- ========================================== -->
+    <div id="cart-overlay" onclick="toggleCart(false)" class="fixed inset-0 bg-cocoa/50 backdrop-blur-sm z-50 hidden transition-opacity"></div>
+    
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-cream z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Header Giỏ Hàng -->
+        <div class="p-6 bg-white border-b-2 border-strawberry-light flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-2xl bg-strawberry-light text-strawberry-dark flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                </span>
+                <div>
+                    <h3 class="font-display font-extrabold text-xl text-cocoa">Giỏ Kem Của Bạn</h3>
+                    <p id="cart-subtitle" class="text-xs font-bold text-cocoa/60">Đang có 0 món ngọt</p>
+                </div>
+            </div>
+            <button onclick="toggleCart(false)" class="w-10 h-10 rounded-full bg-vanilla hover:bg-strawberry-light text-cocoa flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+
+        <!-- Danh Sách Sản Phẩm Trong Giỏ -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Render động bằng JS -->
+        </div>
+
+        <!-- Footer Thanh Toán -->
+        <div class="p-6 bg-white border-t-2 border-strawberry-light space-y-4">
+            <div class="space-y-1.5 text-sm">
+                <div class="flex justify-between text-cocoa/70 font-semibold">
+                    <span>Tạm tính:</span>
+                    <span id="cart-subtotal">0₫</span>
+                </div>
+                <div class="flex justify-between text-cocoa/70 font-semibold">
+                    <span>Phí giao hàng giữ lạnh (Đá khô):</span>
+                    <span id="cart-shipping" class="text-mint-dark font-bold">Miễn phí</span>
+                </div>
+                <div class="flex justify-between items-center pt-2 border-t border-dashed border-cocoa/15">
+                    <span class="font-bold text-base text-cocoa">Tổng thanh toán:</span>
+                    <span id="cart-total" class="font-display font-extrabold text-2xl text-strawberry-dark">0₫</span>
+                </div>
+            </div>
+
+            <button onclick="checkoutOrder()" id="checkout-btn" class="candy-btn w-full py-4 rounded-2xl bg-gradient-to-r from-strawberry to-peach text-white font-display font-bold text-lg shadow-lg shadow-strawberry/30 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
+                <span>Đặt Kem Ngay</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ========================================== -->
+    <!-- HỘP THÔNG BÁO (TOAST & MODAL THAY ALERT)   -->
+    <!-- ========================================== -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Modal Xác Nhận Đặt Hàng Thành Công -->
+    <div id="success-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-cocoa/50 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full p-8 text-center shadow-2xl border-4 border-mint animate-pop">
+            <div class="w-20 h-20 rounded-full bg-mint-light text-mint-dark flex items-center justify-center text-4xl mx-auto mb-5">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h3 id="modal-title" class="font-display font-extrabold text-2xl sm:text-3xl text-cocoa mb-2">
+                Đặt Kem Thành Công!
+            </h3>
+            <p id="modal-message" class="text-cocoa/75 font-medium text-sm sm:text-base mb-6 leading-relaxed">
+                Những viên kem mát lạnh đang được đóng gói cùng đá khô chuyên dụng và sẽ giao đến bạn trong 30 phút!
+            </p>
+            <button onclick="closeModal()" class="candy-btn w-full py-3.5 rounded-2xl bg-mint-dark text-white font-display font-bold text-lg">
+                Tuyệt Vời!
+            </button>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- LOGIC JAVASCRIPT TƯƠNG TÁC TOÀN DIỆN       -->
+    <!-- ========================================== -->
+    <script>
+        // ------------------------------------------
+        // 1. DỮ LIỆU MENU VỊ KEM ĐẶC TRƯNG
+        // ------------------------------------------
+        const MENU_ITEMS = [
+            {
+                id: 'f1',
+                name: 'Dâu Tây Đà Lạt Sữa Tươi',
+                category: 'tropical',
+                categoryLabel: 'Trái Cây Nhiệt Đới',
+                price: 45000,
+                color: '#FF6B9D',
+                bgLight: 'bg-strawberry-light',
+                emoji: '🍓',
+                badge: 'Best Seller',
+                desc: 'Dâu tây chín mọng nghiền tươi hòa quyện cùng kem sữa béo ngậy dịu nhẹ.'
+            },
+            {
+                id: 'f2',
+                name: 'Xoài Cát Chu Vàng Óng',
+                category: 'tropical',
+                categoryLabel: 'Trái Cây Nhiệt Đới',
+                price: 45000,
+                color: '#FFD43B',
+                bgLight: 'bg-lemon-light',
+                emoji: '🥭',
+                badge: 'Yêu Thích',
+                desc: 'Hương xoài cát thơm lừng, vị ngọt thanh tự nhiên chuẩn vị mùa hè.'
+            },
+            {
+                id: 'f3',
+                name: 'Bạc Hà Sô-cô-la Chip',
+                category: 'choco',
+                categoryLabel: 'Sô-cô-la & Hạt',
+                price: 49000,
+                color: '#38D9A9',
+                bgLight: 'bg-mint-light',
+                emoji: '🌿',
+                badge: 'Siêu Mát',
+                desc: 'Lá bạc hà tươi mát lạnh kết hợp vụn sô-cô-la đen Bỉ giòn tan vui miệng.'
+            },
+            {
+                id: 'f4',
+                name: 'Vani Đậu Madagascar',
+                category: 'classic',
+                categoryLabel: 'Kem Sữa Truyền Thống',
+                price: 42000,
+                color: '#FFF3BF',
+                bgLight: 'bg-vanilla',
+                emoji: '🌼',
+                badge: 'Kinh Điển',
+                desc: 'Tinh chất quả vani nguyên bản thơm nồng nàn, kết cấu mịn mượt như nhung.'
+            },
+            {
+                id: 'f5',
+                name: 'Sô-cô-la Hạnh Nhân Rang',
+                category: 'choco',
+                categoryLabel: 'Sô-cô-la & Hạt',
+                price: 52000,
+                color: '#7F4F24',
+                bgLight: 'bg-amber-100',
+                emoji: '🍫',
+                badge: 'Đậm Đà',
+                desc: 'Cacao nguyên chất 70% quyện cùng hạnh nhân Mỹ rang bơ giòn rụm.'
+            },
+            {
+                id: 'f6',
+                name: 'Sorbet Chanh Dây Cam Đào',
+                category: 'sorbet',
+                categoryLabel: 'Sorbet Thanh Mát',
+                price: 45000,
+                color: '#FF922B',
+                bgLight: 'bg-peach-light',
+                emoji: '🍑',
+                badge: '0% Béo',
+                desc: 'Kem đá bào trái cây nguyên chất chua ngọt bừng tỉnh, giải nhiệt tức thì.'
+            },
+            {
+                id: 'f7',
+                name: 'Sorbet Việt Quất Rừng',
+                category: 'sorbet',
+                categoryLabel: 'Sorbet Thanh Mát',
+                price: 48000,
+                color: '#9775FA',
+                bgLight: 'bg-berry-light',
+                emoji: '🫐',
+                badge: 'Chống Oxy Hóa',
+                desc: 'Quả việt quất mọng nước thanh mát, màu tím mộng mơ cực kỳ bắt mắt.'
+            },
+            {
+                id: 'f8',
+                name: 'Matcha Uji Sữa Hạt Điều',
+                category: 'classic',
+                categoryLabel: 'Kem Sữa Truyền Thống',
+                price: 50000,
+                color: '#74B816',
+                bgLight: 'bg-lime-100',
+                emoji: '🍵',
+                badge: 'Thủ Công',
+                desc: 'Bột trà xanh Nhật Bản hảo hạng hậu vị ngọt thanh, béo bùi sữa hạt.'
+            }
+        ];
+
+        // ------------------------------------------
+        // 2. DỮ LIỆU CHO TÍNH NĂNG "TỰ MIX LY KEM"
+        // ------------------------------------------
+        const BASES = [
+            { id: 'cone', name: 'Ốc Quế Giòn Rụm', price: 10000, icon: '🍦' },
+            { id: 'cup', name: 'Ly Giấy Pastel', price: 8000, icon: '🥤' },
+            { id: 'basket', name: 'Bánh Quế Giỏ Hoa', price: 15000, icon: '🧺' }
+        ];
+
+        const BUILDER_SCOOPS = [
+            { id: 'strawberry', name: 'Dâu Tây', color: '#FF6B9D', chipColor: null, price: 20000 },
+            { id: 'mango', name: 'Xoài Cát', color: '#FFD43B', chipColor: null, price: 20000 },
+            { id: 'mint', name: 'Bạc Hà', color: '#38D9A9', chipColor: '#4A2C2A', price: 20000 },
+            { id: 'peach', name: 'Cam Đào', color: '#FF922B', chipColor: null, price: 20000 },
+            { id: 'vanilla', name: 'Vani Sữa', color: '#FFF3BF', chipColor: '#D97706', price: 20000 },
+            { id: 'choco', name: 'Sô-cô-la', color: '#6F4E37', chipColor: '#3B2314', price: 20000 },
+            { id: 'blueberry', name: 'Việt Quất', color: '#9775FA', chipColor: null, price: 20000 },
+            { id: 'matcha', name: 'Matcha', color: '#82C91E', chipColor: null, price: 20000 }
+        ];
+
+        const TOPPINGS = [
+            { id: 'sprinkles', name: 'Cốm Cầu Vồng', price: 5000, icon: '🌈' },
+            { id: 'syrup', name: 'Sốt Dâu Đỏ', price: 5000, icon: '🍓' },
+            { id: 'oreo', name: 'Vụn Bánh Oreo', price: 5000, icon: '🍪' },
+            { id: 'almond', name: 'Hạnh Nhân Lát', price: 5000, icon: '🥜' },
+            { id: 'marshmallow', name: 'Kẹo Dẻo Mini', price: 5000, icon: '☁️' },
+            { id: 'cherry', name: 'Quả Cherry Đỏ', price: 5000, icon: '🍒' }
+        ];
+
+        // Trạng thái hiện tại của Custom Builder
+        let builderState = {
+            base: 'cone',
+            scoops: ['strawberry', 'mango'], // Mặc định 2 viên
+            toppings: ['sprinkles']          // Mặc định cốm cầu vồng
+        };
+
+        // Trạng thái Giỏ Hàng
+        let cart = [];
+
+        // Định dạng tiền tệ VNĐ
+        function formatVND(amount) {
+            return amount.toLocaleString('vi-VN') + '₫';
+        }
+
+        // ------------------------------------------
+        // 3. RENDER MENU VỊ KEM & BỘ LỌC
+        // ------------------------------------------
+        function renderMenu(filter = 'all') {
+            const grid = document.getElementById('menu-grid');
+            const filtered = filter === 'all' 
+                ? MENU_ITEMS 
+                : MENU_ITEMS.filter(item => item.category === filter);
+
+            grid.innerHTML = filtered.map(item => `
+                <div class="bg-white rounded-3xl p-5 candy-shadow border-2 border-white hover:border-strawberry-light transition-all flex flex-col justify-between group animate-pop">
+                    <div>
+                        <!-- Vùng minh họa viên kem tròn trịa bằng SVG -->
+                        <div class="${item.bgLight} rounded-2xl h-44 flex items-center justify-center relative overflow-hidden mb-4">
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 text-cocoa font-extrabold text-xs shadow-sm">
+                                ${item.badge}
+                            </span>
+                            <span class="absolute top-3 right-3 text-2xl group-hover:scale-125 transition-transform">
+                                ${item.emoji}
+                            </span>
+                            
+                            <!-- SVG 2 Viên Kem Chồng Nhau -->
+                            <svg class="w-32 h-36 group-hover:-translate-y-1.5 transition-transform duration-300" viewBox="0 0 140 150" fill="none">
+                                <ellipse cx="70" cy="138" rx="40" ry="7" fill="#4A2C2A" fill-opacity="0.1"/>
+                                <!-- Viên dưới -->
+                                <circle cx="70" cy="96" r="38" fill="${item.color}"/>
+                                <circle cx="42" cy="112" r="10" fill="${item.color}"/>
+                                <circle cx="60" cy="116" r="11" fill="${item.color}"/>
+                                <circle cx="80" cy="116" r="11" fill="${item.color}"/>
+                                <circle cx="98" cy="112" r="10" fill="${item.color}"/>
+                                <!-- Viên trên -->
+                                <circle cx="70" cy="54" r="32" fill="${item.color}"/>
+                                <circle cx="48" cy="70" r="9" fill="${item.color}"/>
+                                <circle cx="63" cy="73" r="10" fill="${item.color}"/>
+                                <circle cx="78" cy="73" r="10" fill="${item.color}"/>
+                                <circle cx="92" cy="70" r="9" fill="${item.color}"/>
+                                <!-- Điểm sáng bóng -->
+                                <path d="M50 40 Q58 30 70 30" stroke="white" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+                            </svg>
+                        </div>
+
+                        <div class="text-xs font-bold text-cocoa/50 uppercase tracking-wider mb-1">
+                            ${item.categoryLabel}
+                        </div>
+                        <h3 class="font-display font-extrabold text-xl text-cocoa mb-2 leading-snug">
+                            ${item.name}
+                        </h3>
+                        <p class="text-xs sm:text-sm text-cocoa/70 font-medium leading-relaxed mb-4">
+                            ${item.desc}
+                        </p>
+                    </div>
+
+                    <div class="pt-3 border-t border-cream flex items-center justify-between">
+                        <span class="font-display font-extrabold text-xl text-strawberry-dark">
+                            ${formatVND(item.price)}
+                        </span>
+                        <button onclick="addMenuToCart('${item.id}')" class="candy-btn px-4 py-2.5 rounded-2xl bg-strawberry-light hover:bg-strawberry text-strawberry-dark hover:text-white font-bold text-sm flex items-center gap-1.5">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Thêm</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Gắn sự kiện cho các nút lọc
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-strawberry', 'text-white', 'shadow-md', 'shadow-strawberry/30');
+                    b.classList.add('bg-white', 'text-cocoa');
+                });
+                btn.classList.remove('bg-white', 'text-cocoa');
+                btn.classList.add('bg-strawberry', 'text-white', 'shadow-md', 'shadow-strawberry/30');
+                renderMenu(btn.dataset.filter);
+            });
+        });
+
+        // ------------------------------------------
+        // 4. LOGIC TỰ MIX LY KEM (CUSTOM BUILDER)
+        // ------------------------------------------
+        function renderBuilderControls() {
+            // 1. Render Chọn Đế
+            const baseContainer = document.getElementById('base-options');
+            baseContainer.innerHTML = BASES.map(b => {
+                const isSelected = builderState.base === b.id;
+                return `
+                    <button onclick="selectBase('${b.id}')" class="p-4 rounded-2xl border-2 text-left transition-all flex items-center gap-3 ${
+                        isSelected 
+                        ? 'border-peach bg-peach-light/60 shadow-sm' 
+                        : 'border-cream bg-cream/50 hover:border-peach/50'
+                    }">
+                        <span class="text-2xl">${b.icon}</span>
+                        <div>
+                            <div class="font-bold text-sm text-cocoa">${b.name}</div>
+                            <div class="text-xs font-extrabold text-peach-dark">+${formatVND(b.price)}</div>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+
+            // 2. Render Các Viên Kem Đã Chọn (Pills)
+            const pillsContainer = document.getElementById('selected-scoops-pills');
+            document.getElementById('scoop-counter').textContent = `Đã chọn: ${builderState.scoops.length}/3 viên`;
+            
+            if (builderState.scoops.length === 0) {
+                pillsContainer.innerHTML = `<span class="text-xs font-bold text-cocoa/50 italic">Chưa có viên kem nào. Hãy nhấn chọn vị kem bên dưới!</span>`;
+            } else {
+                pillsContainer.innerHTML = builderState.scoops.map((scoopId, idx) => {
+                    const s = BUILDER_SCOOPS.find(item => item.id === scoopId);
+                    return `
+                        <button onclick="removeScoop(${idx})" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-cocoa/15 shadow-sm text-xs font-bold text-cocoa hover:bg-red-50 hover:border-red-300 transition-colors">
+                            <span class="w-3.5 h-3.5 rounded-full border border-black/10" style="background-color: ${s.color}"></span>
+                            <span>Tầng ${idx + 1}: ${s.name}</span>
+                            <i class="fa-solid fa-xmark text-strawberry"></i>
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            // 3. Render Nút Chọn Vị Kem
+            const scoopContainer = document.getElementById('scoop-flavor-options');
+            scoopContainer.innerHTML = BUILDER_SCOOPS.map(s => `
+                <button onclick="addScoop('${s.id}')" class="candy-btn p-3 rounded-2xl border-2 border-cream hover:border-strawberry bg-cream/40 hover:bg-white flex flex-col items-center gap-1.5 text-center">
+                    <span class="w-8 h-8 rounded-full shadow-inner border-2 border-white" style="background-color: ${s.color}"></span>
+                    <span class="font-bold text-xs text-cocoa">${s.name}</span>
+                </button>
+            `).join('');
+
+            // 4. Render Topping (Chọn nhiều)
+            const toppingContainer = document.getElementById('topping-options');
+            toppingContainer.innerHTML = TOPPINGS.map(t => {
+                const isSelected = builderState.toppings.includes(t.id);
+                return `
+                    <button onclick="toggleTopping('${t.id}')" class="p-3 rounded-2xl border-2 text-left transition-all flex items-center justify-between ${
+                        isSelected 
+                        ? 'border-mint-dark bg-mint-light/70 shadow-sm' 
+                        : 'border-cream bg-cream/50 hover:border-mint'
+                    }">
+                        <div class="flex items-center gap-2">
+                            <span class="text-lg">${t.icon}</span>
+                            <span class="font-bold text-xs sm:text-sm text-cocoa">${t.name}</span>
+                        </div>
+                        <i class="fa-solid ${isSelected ? 'fa-circle-check text-mint-dark' : 'fa-circle-plus text-cocoa/30'}"></i>
+                    </button>
+                `;
+            }).join('');
+
+            updateCustomPreview();
+        }
+
+        function selectBase(baseId) {
+            builderState.base = baseId;
+            renderBuilderControls();
+        }
+
+        function addScoop(scoopId) {
+            if (builderState.scoops.length >= 3) {
+                showToast('Ly kem chỉ xếp được tối đa 3 tầng thôi nhé! 🍦', 'warning');
+                return;
+            }
+            builderState.scoops.push(scoopId);
+            renderBuilderControls();
+        }
+
+        function removeScoop(index) {
+            if (builderState.scoops.length <= 1) {
+                showToast('Cần ít nhất 1 viên kem cho ly kem của bạn nha!', 'warning');
+                return;
+            }
+            builderState.scoops.splice(index, 1);
+            renderBuilderControls();
+        }
+
+        function toggleTopping(toppingId) {
+            const idx = builderState.toppings.indexOf(toppingId);
+            if (idx > -1) {
+                builderState.toppings.splice(idx, 1);
+            } else {
+                builderState.toppings.push(toppingId);
+            }
+            renderBuilderControls();
+        }
+
+        function resetBuilder() {
+            builderState = {
+                base: 'cone',
+                scoops: ['strawberry', 'mango'],
+                toppings: ['sprinkles']
+            };
+            renderBuilderControls();
+            showToast('Đã làm mới xưởng thiết kế kem!', 'info');
+        }
+
+        // Cập nhật hình vẽ SVG trực quan & Tính giá tiền ly kem
+        function updateCustomPreview() {
+            const baseLayer = document.getElementById('svg-base-layer');
+            const scoopsLayer = document.getElementById('svg-scoops-layer');
+            const toppingsLayer = document.getElementById('svg-toppings-layer');
+
+            // 1. Vẽ Đế Đựng Kem
+            let baseYAnchor = 215; // Tọa độ miệng đế đựng kem
+            if (builderState.base === 'cone') {
+                baseLayer.innerHTML = `
+                    <path d="M102 215 L150 338 L198 215 Z" fill="#F4A261"/>
+                    <path d="M102 215 L150 338 L150 215 Z" fill="#E76F51" fill-opacity="0.22"/>
+                    <g stroke="#C86D2D" stroke-width="2" opacity="0.5">
+                        <line x1="115" y1="232" x2="175" y2="275"/>
+                        <line x1="126" y1="262" x2="164" y2="298"/>
+                        <line x1="185" y1="232" x2="125" y2="275"/>
+                        <line x1="174" y1="262" x2="136" y2="298"/>
+                    </g>
+                    <rect x="96" y="208" width="108" height="12" rx="6" fill="#E9964A"/>
+                `;
+            } else if (builderState.base === 'cup') {
+                baseLayer.innerHTML = `
+                    <path d="M92 215 L108 325 C109 332 115 336 122 336 L178 336 C185 336 191 332 192 325 L208 215 Z" fill="#FFE4EC"/>
+                    <path d="M97 248 L203 248 L199 278 L101 278 Z" fill="#38D9A9" opacity="0.75"/>
+                    <path d="M103 295 L197 295 L194 315 L106 315 Z" fill="#FFD43B" opacity="0.85"/>
+                    <rect x="86" y="206" width="128" height="13" rx="6.5" fill="#FF6B9D"/>
+                    <circle cx="150" cy="263" r="10" fill="white"/>
+                    <text x="150" y="267" text-anchor="middle" font-size="11" fill="#FF6B9D">♥</text>
+                `;
+            } else {
+                // Bánh quế giỏ hoa
+                baseLayer.innerHTML = `
+                    <path d="M84 215 C84 295 110 335 150 335 C190 335 216 295 216 215 Z" fill="#E9964A"/>
+                    <path d="M84 215 Q95 202 106 215 Q117 202 128 215 Q139 202 150 215 Q161 202 172 215 Q183 202 194 215 Q205 202 216 215" stroke="#D97706" stroke-width="6" stroke-linecap="round" fill="none"/>
+                    <g stroke="#B45309" stroke-width="2" opacity="0.45">
+                        <line x1="100" y1="230" x2="195" y2="290"/>
+                        <line x1="95" y1="260" x2="175" y2="315"/>
+                        <line x1="200" y1="230" x2="105" y2="290"/>
+                        <line x1="205" y1="260" x2="125" y2="315"/>
+                    </g>
+                `;
+            }
+
+            // 2. Vẽ Các Viên Kem Xếp Chồng Từ Dưới Lên
+            let scoopsSVG = '';
+            let topScoopY = baseYAnchor - 25;
+            let topScoopRadius = 46;
+
+            builderState.scoops.forEach((scoopId, index) => {
+                const s = BUILDER_SCOOPS.find(item => item.id === scoopId);
+                const radius = 48 - (index * 4);
+                const cy = (baseYAnchor - 26) - (index * 46);
+                topScoopY = cy;
+                topScoopRadius = radius;
+
+                scoopsSVG += `
+                    <g class="transition-all duration-300">
+                        <circle cx="150" cy="${cy}" r="${radius}" fill="${s.color}"/>
+                        <circle cx="${150 - radius + 12}" cy="${cy + radius - 14}" r="11" fill="${s.color}"/>
+                        <circle cx="${150 - 14}" cy="${cy + radius - 10}" r="12" fill="${s.color}"/>
+                        <circle cx="${150 + 14}" cy="${cy + radius - 10}" r="12" fill="${s.color}"/>
+                        <circle cx="${150 + radius - 12}" cy="${cy + radius - 14}" r="11" fill="${s.color}"/>
+                        <path d="M${150 - radius + 16} ${cy - 14} Q${150 - 10} ${cy - radius + 10} ${150 + 6} ${cy - radius + 10}" stroke="white" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+                        ${s.chipColor ? `
+                            <rect x="${150 - 18}" y="${cy - 4}" width="6" height="4" rx="1.5" transform="rotate(20 ${150 - 18} ${cy - 4})" fill="${s.chipColor}"/>
+                            <rect x="${150 + 12}" y="${cy + 6}" width="7" height="4" rx="1.5" transform="rotate(-15 ${150 + 12} ${cy + 6})" fill="${s.chipColor}"/>
+                            <rect x="${150 - 2}" y="${cy + 14}" width="6" height="4" rx="1.5" transform="rotate(35 ${150 - 2} ${cy + 14})" fill="${s.chipColor}"/>
+                        ` : ''}
+                    </g>
+                `;
+            });
+            scoopsLayer.innerHTML = scoopsSVG;
+
+            // 3. Vẽ Topping Lên Viên Kem Trên Cùng
+            let toppingsSVG = '';
+            const topEdge = topScoopY - topScoopRadius;
+
+            if (builderState.toppings.includes('syrup')) {
+                toppingsSVG += `
+                    <path d="M${150 - topScoopRadius + 10} ${topScoopY - 12} 
+                             C${150 - 20} ${topEdge - 4}, ${150 + 20} ${topEdge - 4}, ${150 + topScoopRadius - 10} ${topScoopY - 12}
+                             C${150 + topScoopRadius - 6} ${topScoopY + 2}, ${150 + 22} ${topScoopY - 6}, ${150 + 16} ${topScoopY + 8}
+                             C${150 + 10} ${topScoopY + 14}, ${150 + 4} ${topScoopY - 4}, ${150 - 4} ${topScoopY - 4}
+                             C${150 - 12} ${topScoopY - 4}, ${150 - 16} ${topScoopY + 10}, ${150 - 24} ${topScoopY + 4}
+                             Z" fill="#FA5252" opacity="0.9"/>
+                `;
+            }
+
+            if (builderState.toppings.includes('sprinkles')) {
+                toppingsSVG += `
+                    <rect x="132" y="${topEdge + 12}" width="8" height="3.5" rx="1.7" transform="rotate(-25 132 ${topEdge + 12})" fill="#38D9A9"/>
+                    <rect x="155" y="${topEdge + 10}" width="8" height="3.5" rx="1.7" transform="rotate(30 155 ${topEdge + 10})" fill="#FFD43B"/>
+                    <rect x="164" y="${topEdge + 22}" width="8" height="3.5" rx="1.7" transform="rotate(-15 164 ${topEdge + 22})" fill="#9775FA"/>
+                    <rect x="142" y="${topEdge + 24}" width="8" height="3.5" rx="1.7" transform="rotate(40 142 ${topEdge + 24})" fill="#FF6B9D"/>
+                `;
+            }
+
+            if (builderState.toppings.includes('oreo')) {
+                toppingsSVG += `
+                    <circle cx="128" cy="${topEdge + 20}" r="5" fill="#2B2D42"/>
+                    <circle cx="170" cy="${topEdge + 18}" r="4.5" fill="#2B2D42"/>
+                    <circle cx="148" cy="${topEdge + 15}" r="4" fill="#2B2D42"/>
+                `;
+            }
+
+            if (builderState.toppings.includes('almond')) {
+                toppingsSVG += `
+                    <ellipse cx="135" cy="${topEdge + 18}" rx="5" ry="3" transform="rotate(-20 135 ${topEdge + 18})" fill="#F3D5B5"/>
+                    <ellipse cx="163" cy="${topEdge + 20}" rx="5" ry="3" transform="rotate(25 163 ${topEdge + 20})" fill="#F3D5B5"/>
+                `;
+            }
+
+            if (builderState.toppings.includes('marshmallow')) {
+                toppingsSVG += `
+                    <rect x="130" y="${topEdge + 8}" width="9" height="9" rx="3" fill="white" stroke="#FFE4EC" stroke-width="1.5"/>
+                    <rect x="160" y="${topEdge + 9}" width="9" height="9" rx="3" fill="#FFE4EC" stroke="white" stroke-width="1.5"/>
+                `;
+            }
+
+            if (builderState.toppings.includes('cherry')) {
+                toppingsSVG += `
+                    <path d="M150 ${topEdge} Q162 ${topEdge - 18} 174 ${topEdge - 14}" stroke="#2B8A3E" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                    <circle cx="150" cy="${topEdge + 2}" r="9.5" fill="#E03131"/>
+                    <circle cx="147" cy="${topEdge - 1}" r="2.5" fill="white" opacity="0.85"/>
+                `;
+            }
+
+            toppingsLayer.innerHTML = toppingsSVG;
+
+            // 4. Cập nhật Tóm Tắt Chữ & Giá Tiền
+            const baseObj = BASES.find(b => b.id === builderState.base);
+            const scoopNames = builderState.scoops.map(id => BUILDER_SCOOPS.find(s => s.id === id).name);
+            const toppingNames = builderState.toppings.map(id => TOPPINGS.find(t => t.id === id).name);
+
+            document.getElementById('summary-base').textContent = baseObj.name;
+            document.getElementById('summary-scoops').textContent = scoopNames.join(', ');
+            document.getElementById('summary-toppings').textContent = toppingNames.length > 0 ? toppingNames.join(', ') : 'Không chọn';
+
+            const totalPrice = baseObj.price + (builderState.scoops.length * 20000) + (builderState.toppings.length * 5000);
+            document.getElementById('builder-total-price').textContent = formatVND(totalPrice);
+        }
+
+        function addCustomCupToCart() {
+            const baseObj = BASES.find(b => b.id === builderState.base);
+            const scoopNames = builderState.scoops.map(id => BUILDER_SCOOPS.find(s => s.id === id).name);
+            const toppingNames = builderState.toppings.map(id => TOPPINGS.find(t => t.id === id).name);
+            const totalPrice = baseObj.price + (builderState.scoops.length * 20000) + (builderState.toppings.length * 5000);
+
+            const customId = 'custom-' + Date.now();
+            const desc = `${baseObj.name} • Vị: ${scoopNames.join(', ')}${toppingNames.length ? ' • Topping: ' + toppingNames.join(', ') : ''}`;
+
+            cart.push({
+                id: customId,
+                name: 'Ly Kem Tự Mix Độc Bản',
+                price: totalPrice,
+                qty: 1,
+                emoji: '🎨',
+                subtitle: desc
+            });
+
+            updateCartUI();
+            showToast('Đã thêm ly kem tự thiết kế vào giỏ! 🎉', 'success');
+            toggleCart(true);
+        }
+
+        // ------------------------------------------
+        // 5. QUẢN LÝ GIỎ HÀNG TƯƠNG TÁC
+        // ------------------------------------------
+        function addMenuToCart(itemId) {
+            const item = MENU_ITEMS.find(i => i.id === itemId);
+            if (!item) return;
+
+            const existing = cart.find(c => c.id === item.id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({
+                    id: item.id,
+                    name: item.name,
+                    price: item.price,
+                    qty: 1,
+                    emoji: item.emoji,
+                    subtitle: '2 viên tiêu chuẩn'
+                });
+            }
+
+            updateCartUI();
+            showToast(`Đã thêm "${item.name}" vào giỏ kem!`, 'success');
+        }
+
+        function addComboToCart(id, name, price, emoji) {
+            const existing = cart.find(c => c.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({
+                    id,
+                    name,
+                    price,
+                    qty: 1,
+                    emoji,
+                    subtitle: 'Combo ưu đãi mùa hè'
+                });
+            }
+            updateCartUI();
+            showToast(`Đã thêm "${name}" vào giỏ!`, 'success');
+        }
+
+        function updateItemQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        function removeCartItem(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            document.getElementById('cart-badge').textContent = totalItems;
+            document.getElementById('cart-subtitle').textContent = `Đang có ${totalItems} món ngọt`;
+            document.getElementById('cart-subtotal').textContent = formatVND(subtotal);
+            document.getElementById('cart-total').textContent = formatVND(subtotal);
+
+            const checkoutBtn = document.getElementById('checkout-btn');
+            checkoutBtn.disabled = cart.length === 0;
+
+            const container = document.getElementById('cart-items-container');
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12">
+                        <div class="w-24 h-24 rounded-full bg-vanilla flex items-center justify-center text-5xl mb-4">
+                            🍦
+                        </div>
+                        <h4 class="font-display font-extrabold text-xl text-cocoa mb-1">Giỏ kem đang trống trơn</h4>
+                        <p class="text-sm text-cocoa/60 max-w-xs mb-6">
+                            Hãy chọn vài vị kem mát lạnh hoặc tự tay mix một ly kem thật xinh nhé!
+                        </p>
+                        <button onclick="toggleCart(false)" class="px-6 py-2.5 rounded-full bg-strawberry text-white font-bold text-sm">
+                            Xem Menu Kem
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = cart.map((item, idx) => `
+                <div class="bg-white p-4 rounded-2xl border-2 border-vanilla shadow-sm flex items-start gap-3.5 animate-pop">
+                    <div class="w-12 h-12 rounded-2xl bg-strawberry-light/60 flex items-center justify-center text-2xl shrink-0">
+                        ${item.emoji}
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex justify-between items-start gap-2">
+                            <h4 class="font-bold text-sm sm:text-base text-cocoa leading-tight">${item.name}</h4>
+                            <button onclick="removeCartItem(${idx})" class="text-cocoa/40 hover:text-strawberry transition-colors p-1">
+                                <i class="fa-solid fa-trash-can text-xs"></i>
+                            </button>
+                        </div>
+                        <p class="text-xs text-cocoa/60 mt-0.5 line-clamp-2">${item.subtitle}</p>
+                        <div class="flex justify-between items-center mt-3">
+                            <span class="font-display font-extrabold text-strawberry-dark">
+                                ${formatVND(item.price * item.qty)}
+                            </span>
+                            <div class="flex items-center gap-2 bg-cream rounded-full px-2 py-1 border border-cocoa/10">
+                                <button onclick="updateItemQty(${idx}, -1)" class="w-6 h-6 rounded-full bg-white hover:bg-strawberry-light text-cocoa font-bold text-xs flex items-center justify-center shadow-sm">
+                                    -
+                                </button>
+                                <span class="font-extrabold text-xs w-5 text-center">${item.qty}</span>
+                                <button onclick="updateItemQty(${idx}, 1)" class="w-6 h-6 rounded-full bg-white hover:bg-mint-light text-cocoa font-bold text-xs flex items-center justify-center shadow-sm">
+                                    +
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleCart(open) {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-overlay');
+            if (open) {
+                overlay.classList.remove('hidden');
+                drawer.classList.remove('translate-x-full');
+            } else {
+                overlay.classList.add('hidden');
+                drawer.classList.add('translate-x-full');
+            }
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function checkoutOrder() {
+            if (cart.length === 0) return;
+            toggleCart(false);
+            cart = [];
+            updateCartUI();
+
+            document.getElementById('modal-title').textContent = 'Đặt Kem Thành Công! 🍦';
+            document.getElementById('modal-message').textContent = 'Cảm ơn bạn đã chọn Mochi & Scoop! Những viên kem tươi ngon đang được đóng gói cùng đá khô giữ lạnh và sẽ giao đến bạn trong 30 phút.';
+            const modal = document.getElementById('success-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function handleMemberSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('member-name').value.trim();
+            document.getElementById('member-form').reset();
+
+            document.getElementById('modal-title').textContent = `Chào mừng ${name}! 🎉`;
+            document.getElementById('modal-message').textContent = 'Mã ưu đãi giảm 30% của bạn là: MEKEM30. Hãy xuất trình mã này tại quầy hoặc nhập khi thanh toán để nhận quà nhé!';
+            const modal = document.getElementById('success-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('success-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Hệ thống Toast thông báo nổi góc dưới
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const colors = {
+                success: 'bg-cocoa text-white border-mint',
+                warning: 'bg-peach-dark text-white border-lemon',
+                info: 'bg-strawberry-dark text-white border-white'
+            };
+
+            toast.className = `${colors[type] || colors.success} border-2 px-4 py-3 rounded-2xl shadow-xl font-bold text-xs sm:text-sm flex items-center gap-2.5 animate-pop pointer-events-auto max-w-xs sm:max-w-sm`;
+            toast.innerHTML = `
+                <span>${type === 'warning' ? '⚠️' : '🍦'}</span>
+                <span>${message}</span>
+            `;
+
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(10px)';
+                toast.style.transition = 'all 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 2600);
+        }
+
+        // Khởi tạo trang khi tải xong
+        window.addEventListener('DOMContentLoaded', () => {
+            renderMenu('all');
+            renderBuilderControls();
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>
